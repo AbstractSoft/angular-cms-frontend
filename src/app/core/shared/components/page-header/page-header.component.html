@@ -1,0 +1,22 @@
+<!-- This element is absolutely positioned at the top by the stylesheet -->
+<app-breadcrumb></app-breadcrumb>
+
+<!-- This element is absolutely positioned in the center by the stylesheet -->
+<div class="page-header-content">
+    @if (data) {
+        <!-- Title (always present) -->
+        <h1 class="display-4 fw-bold">{{ data.title }}</h1>
+
+        <!-- Subtitle (optional) -->
+        @if (data.subtitle) {
+            <p class="fs-5 mt-3 col-lg-8 mx-auto">{{ data.subtitle }}</p>
+        }
+
+        <!-- Action Button (optional) -->
+        @if (data.actionButton) {
+            <div class="mt-4">
+                <a [routerLink]="data.actionButton.link" class="btn btn-primary btn-lg">{{ data.actionButton.text }}</a>
+            </div>
+        }
+    }
+</div>

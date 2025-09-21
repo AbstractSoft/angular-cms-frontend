@@ -1,0 +1,11 @@
+@if (page$ | async; as page) {
+    @for (section of page.sections; track $index) {
+        <!--
+          This is the core of the engine.
+          It looks up the component type from our dynamic map and renders it.
+        -->
+        <ng-container
+                *ngComponentOutlet="componentMap.get(section.component) ?? null; inputs: { data: section.data }">
+        </ng-container>
+    }
+}

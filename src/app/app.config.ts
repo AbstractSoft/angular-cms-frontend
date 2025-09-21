@@ -1,28 +1,23 @@
-import {
-  ApplicationConfig,
-  inject,
-  provideAppInitializer,
-  provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection
-} from '@angular/core';
+import {ApplicationConfig, inject, provideAppInitializer, provideZoneChangeDetection} from '@angular/core';
 import {provideRouter} from '@angular/router';
-
 import {routes} from './app.routes';
-import {provideClientHydration, withEventReplay} from '@angular/platform-browser';
+import {provideClientHydration} from '@angular/platform-browser';
+import {provideHttpClient} from '@angular/common/http';
 import {SiteConfigService} from './core/site-config/services/site-config.service';
+import {CONTENT_BLOCK_COMPONENTS} from "./core/rendering/content-block.token";
+import {PageHeaderComponent} from "./core/shared/components/page-header/page-header.component";
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
+    // --- Standard Angular Providers (Restored) ---
     provideZoneChangeDetection({eventCoalescing: true}),
     provideRouter(routes),
-    provideClientHydration(withEventReplay()),
+    provideClientHydration(),
+    provideHttpClient(),
     provideAppInitializer(() => {
-      // We use `inject()` to get an instance of our service...
       const siteConfigService = inject(SiteConfigService);
-      // ...and return the Observable from our loading method.
-      // Angular's bootstrap process will wait for it to complete.
       return siteConfigService.loadInitialConfig();
-    })
+    }),
+    {provide: CONTENT_BLOCK_COMPONENTS, useValue: PageHeaderComponent, multi: true},
   ]
 };
